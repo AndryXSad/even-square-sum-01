@@ -16,20 +16,22 @@ import sys
 def even_square_sum(data):
     total = 0
     cache = {}
+    cache_get = cache.get
+    to_int = int
     for token in data.split():
-        # Last byte is the final decimal digit; even digits are
-        # 0, 2, 4, 6, 8 (ASCII 48, 50, 52, 54, 56).
+        # Last byte is the final decimal digit; ASCII digits start at
+        # 48, so the byte's low bit is the digit's own parity.
         if token[-1] & 1:
             continue
         if len(token) > 18:
-            square = cache.get(token)
+            square = cache_get(token)
             if square is None:
-                value = int(token)
+                value = to_int(token)
                 square = value * value
                 cache[token] = square
             total += square
         else:
-            value = int(token)
+            value = to_int(token)
             total += value * value
     return total
 
